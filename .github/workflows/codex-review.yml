@@ -1,0 +1,22 @@
+name: Codex Automated Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run Codex Review
+        uses: gersmann/codex-code-review-actor@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          # Optional: You can change 'gpt-4o-mini' to 'gpt-4o' for deeper analysis
+          openai-model: 'gpt-4o-mini' 
